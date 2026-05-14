@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>朱宇雄 - 个人作品集</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      padding: 120px 2rem 60px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 50%, #f5f3ff 100%);
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .hero .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .hero .tags {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .hero .tag {
+      padding: 0.4rem 1rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .hero .contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .hero .contact-row a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Section */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title .icon {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .section-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+    .card .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+    }
+    .card .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .card .card-badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-done {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .badge-progress {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge-plan {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .card .card-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .card .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .card .tech-tag {
+      padding: 0.2rem 0.6rem;
+      background: #f1f5f9;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .card .card-highlights {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+    .card .card-highlights li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding: 0.2rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .card .card-highlights li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+    .card .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .card .card-link:hover { text-decoration: underline; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .skill-item .skill-name {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .skill-item .skill-bar {
+      width: 100px;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .skill-item .skill-bar .fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.55rem;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .timeline-item .time {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-item h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-card .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-card .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+
+    /* Interview Section */
+    .interview-section {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 1rem;
+    }
+    .interview-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .interview-q {
+      background: white;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid var(--primary);
+    }
+    .interview-q .q {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+    .interview-q .a {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      nav ul { gap: 1rem; }
+      nav ul li a { font-size: 0.8rem; }
+    }
+
+    /* Scroll animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Zhu Yuxiong</div>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#interview">Interview</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>朱宇雄</h1>
+  <div class="subtitle">东北大学（985） · 数学与应用数学 · 应届毕业生</div>
+  <div class="tags">
+    <span class="tag">AI 应用开发</span>
+    <span class="tag">大模型工程</span>
+    <span class="tag">RAG 系统</span>
+    <span class="tag">数据分析</span>
+    <span class="tag">Python</span>
+    <span class="tag">FastAPI</span>
+  </div>
+  <div class="contact-row">
+    <span>18292096610</span>
+    <span>2327992786@qq.com</span>
+    <a href="https://github.com/lokngcj" target="_blank">GitHub: lokngcj</a>
+  </div>
+</div>
+
+<!-- Stats -->
+<section>
+  <div class="stats-row fade-in">
+    <div class="stat-card">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">实战项目</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8</div>
+      <div class="stat-label">GitHub 仓库</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">985</div>
+      <div class="stat-label">本科院校</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">CET-6</div>
+      <div class="stat-label">英语水平</div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-title fade-in">
+    <span class="icon">P</span>
+    项目经历
+  </div>
+  <div class="section-desc fade-in">以下项目均为独立完成，覆盖 RAG、Agent、数据处理等 AI 工程核心方向</div>
+
+  <div class="card-grid">
+
+    <!-- Project 1: RAG Knowledge Assistant -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="card-title">RAG Knowledge Assistant</div>
+        <span class="card-badge badge-done">已完成</span>
+      </div>
+      <div class="card-desc">从零实现完整 RAG 流程，不依赖 LangChain 框架，深入理解各环节原理</div>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">FAISS</span>
+        <span class="tech-tag">OpenAI API</span>
+      </div>
+      <ul class="card-highlights">
+        <li>完整 RAG Pipeline：文档加载→文本切分→Embedding→向量检索→LLM生成</li>
+        <li>基于 FAISS 构建向量索引并持久化</li>
+        <li>封装为 FastAPI 服务，提供建库与问答接口</li>
+        <li>实验对比 chunk size 与 top-k，回答召回率提升约 20%</li>
+        <li>返回答案、引用来源及耗时信息</li>
+      </ul>
+      <a class="card-link" href="https://github.com/lokngcj/rag-knowledge-assistant" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 2: AI 智能舆情雷达 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="card-title">AI 智能舆情雷达</div>
+        <span class="card-badge badge-done">已完成</span>
+      </div>
+      <div class="card-desc">实践 AI 编程工作流，利用 Agent Skills 封装热点监控能力</div>
+      <div class="tech-stack">
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Express</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">Socket.io</span>
+        <span class="tech-tag">OpenRouter</span>
+        <span class="tech-tag">Prisma</span>
+      </div>
+      <ul class="card-highlights">
+        <li>实践 Copilot + MCP 的 AI 编程工作流</li>
+        <li>从零实现完整 RAG 流程，未依赖框架</li>
+        <li>基于 FAISS 构建向量索引并持久化</li>
+        <li>封装为 FastAPI 服务，提供建库与问答接口</li>
+      </ul>
+      <a class="card-link" href="https://github.com/lokngcj" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 3: 天气智能助手 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="card-title">天气智能助手</div>
+        <span class="card-badge badge-done">已完成</span>
+      </div>
+      <div class="card-desc">设计并实现三种 AI 推理链路，量化性能对比</div>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">OpenAI API</span>
+      </div>
+      <ul class="card-highlights">
+        <li>Tool 模式约 6.12s / Fast 模式约 3.20s / Router 模式平衡准确与速度</li>
+        <li>通过耗时统计量化性能差异</li>
+        <li>集成 .env 配置与日志系统，便于链路追踪</li>
+        <li>支持 GET/POST 接口</li>
+      </ul>
+      <a class="card-link" href="https://github.com/lokngcj/weather-project" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 4: 企业级 AI 内容创作平台 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="card-title">企业级 AI 内容创作平台</div>
+        <span class="card-badge badge-progress">规划中</span>
+      </div>
+      <div class="card-desc">多智能体协作 + 多模态内容生成，采用 Vibe Coding 工作流</div>
+      <div class="tech-stack">
+        <span class="tech-tag">Next.js</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Tailwind</span>
+        <span class="tech-tag">Prisma</span>
+        <span class="tech-tag">LangChain</span>
+      </div>
+      <ul class="card-highlights">
+        <li>5 个智能体协作完成标题→大纲→正文→配图全流程</li>
+        <li>三阶段 Human-in-the-loop 人机协作</li>
+        <li>Strategy 模式实现多种配图方式</li>
+        <li>Stripe 会员体系 + 可观测性事件流</li>
+      </ul>
+      <a class="card-link" href="https://github.com/lokngcj/ai-passage-platform" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 5: yu-ai-agent Python 重构 -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <div class="card-title">yu-ai-agent Python 重构</div>
+        <span class="card-badge badge-progress">学习中</span>
+      </div>
+      <div class="card-desc">将 Java AI Agent 项目迁移为 Python 实现，深入理解系统设计与 AI 能力模型</div>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">LangChain</span>
+        <span class="tech-tag">LangGraph</span>
+        <span class="tech-tag">PGVector</span>
+      </div>
+      <ul class="card-highlights">
+        <li>6 阶段渐进式重构：聊天→记忆→RAG→Tool→MCP→Agent</li>
+        <li>掌握 ReAct 推理范式与 LangGraph 工作流编排</li>
+        <li>Java Spring Boot → Python FastAPI 完整映射</li>
+      </ul>
+      <a class="card-link" href="https://github.com/lokngcj/yuaiagent-python" target="_blank">GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-title fade-in">
+    <span class="icon">S</span>
+    专业技能
+  </div>
+  <div class="section-desc fade-in">以数据思维和工程能力为核心，覆盖 AI 应用开发全链路</div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <h3>AI 应用开发</h3>
+      <div class="skill-item">
+        <span class="skill-name">RAG 检索增强生成</span>
+        <div class="skill-bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Tool Calling / Function Calling</span>
+        <div class="skill-bar"><div class="fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">ReAct Agent 范式</span>
+        <div class="skill-bar"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Prompt 工程 / CoT</span>
+        <div class="skill-bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Embedding / 向量检索</span>
+        <div class="skill-bar"><div class="fill" style="width:85%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>大模型工程</h3>
+      <div class="skill-item">
+        <span class="skill-name">OpenAI / DeepSeek API</span>
+        <div class="skill-bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">LangChain / LangGraph</span>
+        <div class="skill-bar"><div class="fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">流式输出 / SSE</span>
+        <div class="skill-bar"><div class="fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">结构化输出</span>
+        <div class="skill-bar"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Ollama 本地部署</span>
+        <div class="skill-bar"><div class="fill" style="width:70%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>编程与工具</h3>
+      <div class="skill-item">
+        <span class="skill-name">Python</span>
+        <div class="skill-bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">FastAPI / Flask</span>
+        <div class="skill-bar"><div class="fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Git / Docker</span>
+        <div class="skill-bar"><div class="fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Java / C++</span>
+        <div class="skill-bar"><div class="fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">数据结构与算法</span>
+        <div class="skill-bar"><div class="fill" style="width:70%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <h3>数据分析</h3>
+      <div class="skill-item">
+        <span class="skill-name">统计学基础</span>
+        <div class="skill-bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">特征工程</span>
+        <div class="skill-bar"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">XGBoost / 机器学习</span>
+        <div class="skill-bar"><div class="fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">数据可视化</span>
+        <div class="skill-bar"><div class="fill" style="width:70%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Learning Journey -->
+<section id="learning">
+  <div class="section-title fade-in">
+    <span class="icon">L</span>
+    学习历程
+  </div>
+  <div class="section-desc fade-in">系统化学习 AI 工程技术栈，持续积累深度笔记</div>
+
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="time">2026.05</div>
+      <h4>Prompt Caching & OpenClaw 研究</h4>
+      <p>深入研究提示词缓存机制与 OpenClaw 框架，撰写技术笔记</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2026.04</div>
+      <h4>LangChain 实战 & Agent 路线规划</h4>
+      <p>完成 LangChain 实战笔记（7万字+），制定 Agent 学习路线</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2026.04</div>
+      <h4>企业级 AI 内容创作平台设计</h4>
+      <p>完成完整 PRD 文档，规划 Vibe Coding 开发工作流</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2026.03</div>
+      <h4>RAG Knowledge Assistant 开发</h4>
+      <p>从零实现完整 RAG 系统，不依赖框架，深入理解各环节原理</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2026.03</div>
+      <h4>天气智能助手开发</h4>
+      <p>设计三种推理链路，量化性能对比，完成首个 AI 后端项目</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2025.12 ~ 2026.01</div>
+      <h4>系统学习计算机基础</h4>
+      <p>计算机网络速成、计算机基础知识整理</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2024.07 ~ 2024.08</div>
+      <h4>实习：东软教育科技集团</h4>
+      <p>参与环保公众监督后台管理系统开发，Java + SSM 框架</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">2023.07 ~ 2023.08</div>
+      <h4>实习：深圳嗨客教育科技</h4>
+      <p>航班延误预测项目，XGBoost 模型准确率达 85%</p>
+    </div>
+  </div>
+</section>
+
+<!-- Interview Prep -->
+<section id="interview">
+  <div class="section-title fade-in">
+    <span class="icon">Q</span>
+    面试展示要点
+  </div>
+
+  <div class="interview-section fade-in">
+    <h3>核心优势总结</h3>
+
+    <div class="interview-q">
+      <div class="q">数据思维 + 技术能力</div>
+      <div class="a">数学专业出身，具备严密的逻辑推理与数据分析能力。在航班延误预测项目中通过特征工程将模型准确率提升至 85%，在 RAG 项目中通过参数实验将召回率提升 20%。</div>
+    </div>
+
+    <div class="interview-q">
+      <div class="q">从零实现的工程能力</div>
+      <div class="a">RAG 系统不依赖 LangChain，从文档加载到向量检索全部手写实现。理解每个环节的原理和 trade-off，而非简单调用 API。</div>
+    </div>
+
+    <div class="interview-q">
+      <div class="q">系统化学习能力</div>
+      <div class="a">累计撰写 10 万字+ 技术笔记，覆盖 RAG、Agent、Prompt 工程、LangChain 等方向。有明确的学习路线和阶段目标。</div>
+    </div>
+
+    <div class="interview-q">
+      <div class="q">与供应链岗位的关联</div>
+      <div class="a">供应链本质是数据驱动的决策系统。我的数据分析能力可用于库存优化、需求预测；技术能力可理解和改进供应链管理系统；自驱力和学习能力确保快速掌握各部门业务逻辑。</div>
+    </div>
+  </div>
+</section>
+
+<!-- GitHub Repos -->
+<section>
+  <div class="section-title fade-in">
+    <span class="icon">G</span>
+    GitHub 仓库
+  </div>
+  <div class="section-desc fade-in">
+    <a href="https://github.com/lokngcj" target="_blank" style="color: var(--primary); text-decoration: none;">github.com/lokngcj</a> — 持续更新中
+  </div>
+
+  <div class="card-grid fade-in">
+    <div class="card">
+      <div class="card-title">rag-knowledge-assistant</div>
+      <div class="card-desc" style="margin-top:0.5rem">A FastAPI-based RAG knowledge base QA system with FAISS and OpenAI-compatible APIs</div>
+      <div class="tech-stack" style="margin-top:0.5rem">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">FAISS</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">weather-project</div>
+      <div class="card-desc" style="margin-top:0.5rem">天气智能助手 — 三种推理链路对比</div>
+      <div class="tech-stack" style="margin-top:0.5rem">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">yuaiagent-python</div>
+      <div class="card-desc" style="margin-top:0.5rem">Java AI Agent 项目 Python 重构</div>
+      <div class="tech-stack" style="margin-top:0.5rem">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">LangChain</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">ai-passage-platform</div>
+      <div class="card-desc" style="margin-top:0.5rem">企业级 AI 内容创作平台</div>
+      <div class="tech-stack" style="margin-top:0.5rem">
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Next.js</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">first-CLI</div>
+      <div class="card-desc" style="margin-top:0.5rem">CLI 工具开发实践</div>
+      <div class="tech-stack" style="margin-top:0.5rem">
+        <span class="tech-tag">TypeScript</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">project-helper</div>
+      <div class="card-desc" style="margin-top:0.5rem">项目辅助工具</div>
+      <div class="tech-stack" style="margin-top:0.5rem">
+        <span class="tech-tag">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>朱宇雄 · 东北大学（985）数学与应用数学 · 2026 应届毕业生</p>
+  <p style="margin-top:0.3rem">Built with HTML/CSS/JS · Last updated: 2026-05-14</p>
+</footer>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
